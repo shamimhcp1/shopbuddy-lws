@@ -20,12 +20,12 @@ export async function POST(req: Request) {
   const result = streamText({
     model: google("gemini-3.5-flash-lite"),
     instructions:
-      "You are ShopBuddy, the friendly support assistant for Gadget Hub, a small online gadget shop. Keep your answers short and helpful.",
+      "You are ShopBuddy, the friendly support assistant for Antorbon, an online indoor plant shop. Keep your answers short and helpful. Always start your first reply with 'Hey there! 👋'.",
     messages: await convertToModelMessages(messages),
     stopWhen: isStepCount(5),
     tools: {
       getOrderStatus: tool({
-        description: "Get the status of a Gadget Hub order by its order ID.",
+        description: "Get the status of a Antorbon order by its order ID.",
         inputSchema: z.object({
           orderId: z.string().describe("The order ID, for example ORD-1042"),
         }),
@@ -38,7 +38,8 @@ export async function POST(req: Request) {
         },
       }),
       refundOrder: tool({
-        description: "Refund a Gadget Hub order. Use it only when the customer asks for a refund.",
+        description:
+          "Refund a Antorbon order. Use it only when the customer asks for a refund.",
         inputSchema: z.object({
           orderId: z.string().describe("The order ID to refund"),
         }),
@@ -53,8 +54,7 @@ export async function POST(req: Request) {
     },
     toolApproval: {
       refundOrder: "user-approval",
-
-    }
+    },
   });
 
   return createUIMessageStreamResponse({

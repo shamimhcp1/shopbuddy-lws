@@ -41,7 +41,7 @@ export function ChatWindow({
         </div>
         <div>
           <h1 className="text-lg font-semibold">ShopBuddy</h1>
-          <p className="text-sm text-zinc-500">Gadget Hub Support</p>
+          <p className="text-sm text-zinc-500">Antorbon Support</p>
         </div>
       </header>
 

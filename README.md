@@ -1,6 +1,6 @@
 # ShopBuddy
 
-AI support assistant for Gadget Hub, a small online gadget shop.
+AI support assistant for Antorbon, an online indoor plant shop.
 Starter project for the Vercel AI SDK crash course.
 
 ## Run

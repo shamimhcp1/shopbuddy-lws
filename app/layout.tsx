@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "ShopBuddy",
-  description: "AI support assistant for Gadget Hub",
+  description: "AI support assistant for Antorbon",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
