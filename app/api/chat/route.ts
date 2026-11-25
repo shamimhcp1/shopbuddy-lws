@@ -1,15 +1,15 @@
+import { findOrder } from "@/lib/orders";
+import { google } from "@ai-sdk/google";
 import {
-  streamText,
   convertToModelMessages,
-  toUIMessageStream,
   createUIMessageStreamResponse,
-  tool,
   isStepCount,
+  streamText,
+  tool,
+  toUIMessageStream,
   type UIMessage,
 } from "ai";
-import { google } from "@ai-sdk/google";
-import { z } from "zod";
-import { findOrder } from "@/lib/orders";
+import z from "zod";
 
 // In a real app this comes from the logged-in user's session.
 const CURRENT_CUSTOMER_ID = "CUST-1";
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const result = streamText({
     model: google("gemini-3.5-flash-lite"),
     instructions:
-      "You are ShopBuddy, the friendly support assistant for Gadget Hub, a small online gadget shop. Keep your answers short and helpful. Always start your first reply with 'Hey there! 👋'.",
+      "You are ShopBuddy, the friendly support assistant for Gadget Hub, a small online gadget shop. Keep your answers short and helpful.",
     messages: await convertToModelMessages(messages),
     stopWhen: isStepCount(5),
     tools: {
@@ -53,7 +53,8 @@ export async function POST(req: Request) {
     },
     toolApproval: {
       refundOrder: "user-approval",
-    },
+
+    }
   });
 
   return createUIMessageStreamResponse({
